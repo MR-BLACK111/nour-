@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة نور</title>
+<style>
+body, html {margin:0; padding:0; width:100%; height:100%; background:#020214; font-family: 'Noto Sans Arabic', sans-serif; overflow:hidden; color:#fff;}
+.stars{position:fixed; width:100%; height:100%; background: radial-gradient(circle at center, #fff 1px, transparent 1px); background-size:3px 3px; opacity:0.05;}
+.stage{position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:center; flex-direction:column;}
+.portal{width:300px; height:300px; border-radius:50%; background:conic-gradient(from 0deg, #8be9fd44, #ffd97a22); display:flex; justify-content:center; align-items:center; cursor:pointer; transition: transform 0.8s ease;}
+.portal.open{transform: scale(1.2);}
+.hero-name{font-size:64px; color:#ffd97a; margin-bottom:20px; opacity:0; transition:opacity 1s ease;}
+.message-box{width:80%; max-width:700px; background: rgba(2,6,23,0.6); padding:20px; border-radius:12px; text-align:center; opacity:0; transition:opacity 1s ease;}
+.message-box .written{display:inline-block; direction:rtl; font-size:20px; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="stage">
+  <div class="hero-name" id="hero">نـــور</div>
+  <div class="portal" id="portal">افتح البوابة</div>
+  <div class="message-box" id="msgbox">
+    <span class="written" id="written"></span>
+  </div>
+</div>
+
+<audio id="bgAudio" src="surbaise.mp3"></audio>
+
+<script>
+const portal = document.getElementById('portal');
+const msgbox = document.getElementById('msgbox');
+const writtenEl = document.getElementById('written');
+const hero = document.getElementById('hero');
+const audio = document.getElementById('bgAudio');
+
+const messageText = `يا نور ❤️ ممكن الأيام خدتنا من بعض، ويمكن أنا غلطت كتير، بس والله ما كان في يوم قلبي بعيد عنك. كل لحظة عدّت من غيرك كانت ناقصاني فيها روحي. أنا يمكن مابعرفش أعبّر بالكلام، بس كل كلمة هنا طالعة من قلبي ليكي. رجوعي ليكي مش ضعف، ده شوق وحب مخلص للي كانت دايمًا نور أيامي. بحبك يا نور، وبعتذر عن كل حاجة وجعتك، نفسي نبدأ صفحة جديدة ❤️`;
+
+let activated = false;
+
+function showMessage(){
+  hero.style.opacity = 1;
+  msgbox.style.opacity = 1;
+  let words = messageText.split(' ');
+  let i = 0;
+  function writeWord(){
+    if(i < words.length){
+      writtenEl.innerHTML += words[i] + ' ';
+      i++;
+      setTimeout(writeWord, 400); // سرعة ظهور الكلمات
+    }
+  }
+  writeWord();
+}
+
+function startAnimation(){
+  if(activated) return; // تمنع الضغط التاني
+  activated = true;
+  portal.classList.add('open');
+  audio.play();
+  showMessage();
+}
+
+portal.addEventListener('click', startAnimation);
+</script>
+
+</body>
+</html>
